@@ -133,6 +133,18 @@ body:has(#result:not(.hide)) #toast{top:calc(4px + var(--st));bottom:auto}
 #hand2{position:fixed;left:50%;top:58%;z-index:5;pointer-events:none;font-size:52px;animation:swipe 1.4s ease-in-out infinite}
 @keyframes swipe{0%{transform:translate(-90px,30px);opacity:0}20%{opacity:1}75%{opacity:1;transform:translate(40px,-20px)}100%{opacity:0;transform:translate(40px,-20px) scale(.8)}}
 @media (max-height:360px){#result{padding-top:6px;padding-bottom:6px}#result .box{row-gap:3px;padding:8px 14px}#result .box>div:not([id]):not(.row){display:none}#card{width:min(68vh,36vw)}#stars{font-size:20px}#score{font-size:32px}#mission,#near{font-size:13px}#result .big{padding:8px 34px;font-size:18px}#result .btn{padding:7px 12px;font-size:14px}}
+#title.screen,#slots.screen,#menu.screen,#result.screen,#settings.screen,#over.screen{overflow:hidden;justify-content:center}
+.screen>.box{margin:0;flex:none}
+#menuBox .row:has(.chip){flex-wrap:nowrap}
+#menuBox .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media (orientation:landscape) and (max-height:600px){
+#menuBox:not(:has(.list)),#settings .box{display:block;columns:2;column-gap:14px}
+#menuBox:not(:has(.list))>*,#settings .box>*{break-inside:avoid;margin-bottom:8px}
+#menuBox:not(:has(.list))>:not(.row):not(.grid):not(.wheelwrap),#settings .box>:not(.tog){display:block;width:100%}
+#menuBox .wheelwrap{margin-left:auto;margin-right:auto}
+#settings .box{max-width:620px!important}
+#settings .box>.tog{width:100%}
+}
 </style>
 </head>
 <body>
@@ -1865,6 +1877,33 @@ row.appendChild(s);li++;
 $('logo').appendChild(row);
 });
 
+const screens=[...document.querySelectorAll('.screen')];
+let fitting=false;
+function fitBox(sc){
+const b=sc.querySelector('.box'),cs=getComputedStyle(sc);
+const aw=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+const ah=sc.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+const menu=b.id==='menuBox'||sc.id==='slots',cap=aw>ah?980:600;
+const fits=z=>{
+if(menu){b.style.maxWidth='none';b.style.width=Math.min(cap,aw/z)+'px'}
+return b.offsetHeight*z<=ah&&b.offsetWidth*z<=aw+1};
+let z=1;
+if(!fits(1)){
+let lo=.2,hi=1;
+for(let i=0;i<8;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+z=lo;fits(z);
+}
+b.style.scale=z<1?z:'';
+}
+function fitAll(){fitting=false;for(const sc of screens)if(!sc.classList.contains('hide'))fitBox(sc)}
+function queueFit(){if(!fitting){fitting=true;requestAnimationFrame(fitAll)}}
+const watcher=new MutationObserver(list=>{for(const m of list)if(m.target.id!=='score'){queueFit();return}});
+for(const sc of screens)watcher.observe(sc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+$('card').addEventListener('load',queueFit);
+document.fonts&&document.fonts.ready.then(queueFit);
+addEventListener('resize',queueFit);
+addEventListener('orientationchange',()=>setTimeout(queueFit,300));
+queueFit();
 addEventListener('resize',resize);
 addEventListener('orientationchange',()=>setTimeout(resize,250));
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
