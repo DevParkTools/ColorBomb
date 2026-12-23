@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a24">
 <title>무지개 물감 폭탄</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="회색 도시 100% 칠하기 · 물감 폭탄을 던져 도시를 무지개로 바꾸는 3D 게임">
+<meta property="og:title" content="무지개 물감 폭탄">
+<meta property="og:description" content="회색 도시 100% 칠하기">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 <style>
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -86,7 +90,45 @@ body.touch #tray{bottom:calc(150px + var(--sb))}
 #title.intro .box{animation:appear .35s 1.1s both}
 @keyframes appear{from{opacity:0;transform:scale(.9)}}
 #title{background:radial-gradient(ellipse at 50% 45%,rgba(8,5,28,.72),rgba(8,5,28,0) 70%)}
-@media (orientation:landscape) and (max-height:600px){#result .box{display:grid;grid-template-columns:auto auto;column-gap:20px;row-gap:8px;align-items:center;justify-items:center;width:auto;max-width:100%!important;padding:12px 18px}#card{grid-column:1;grid-row:1/6;width:min(72vh,38vw);min-width:0}#result .box>:not(#card){grid-column:2}#stars{font-size:28px}#score{font-size:44px}}
+@media (orientation:landscape) and (max-height:600px){#result .box{display:grid;grid-template-columns:auto auto;column-gap:20px;row-gap:8px;align-items:center;justify-items:center;width:auto;max-width:100%!important;padding:12px 18px}#card{grid-column:1;grid-row:1/12;width:min(72vh,38vw);min-width:0}#result .box>:not(#card){grid-column:2}#stars{font-size:28px}#score{font-size:44px}}
+#combo{position:fixed;right:calc(10px + var(--sr));top:calc(132px + var(--st));z-index:5;pointer-events:none;font-size:18px;font-style:italic;text-shadow:0 0 6px #000,0 0 18px #ff3d81;animation:capin .4s cubic-bezier(.2,2,.4,1)}
+#combo b{font-size:42px;color:#ffe14d}
+#floats span{position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-50%);font-size:clamp(22px,6vmin,40px);font-weight:900;white-space:nowrap;opacity:0;text-shadow:0 0 5px #000,0 3px 10px #000}
+#floats span.go{animation:rise 1.1s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.3) rotate(-4deg)}30%{transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-170%)}}
+#edge{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 50px 14px #ff3d81,inset 0 0 120px 24px #3a86ff;animation:hue 1.1s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:12;pointer-events:none}
+#over{z-index:11;background:rgba(6,4,20,.72)}
+#overBox{max-width:360px;animation:pop .4s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ttl{font-size:28px;font-weight:900}
+.rainbow{font-size:40px;animation:hue 1s linear infinite;color:#ff4d8d;text-shadow:0 0 18px currentColor}
+.chest{font-size:96px;line-height:1.2;animation:shk .7s ease-in-out infinite}
+.chest.gold{filter:drop-shadow(0 0 28px #ffd000)}
+.chest.open{animation:boom .6s cubic-bezier(.2,2.2,.4,1);filter:drop-shadow(0 0 30px #fff)}
+@keyframes shk{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg) scale(1.08)}80%{transform:rotate(12deg) scale(1.08)}90%{transform:rotate(-7deg)}}
+@keyframes boom{from{transform:scale(.2) rotate(-90deg)}}
+#stars span{display:inline-block;animation:stamp .4s cubic-bezier(.2,2,.4,1) both}
+@keyframes stamp{from{transform:scale(3.5) rotate(-60deg);opacity:0}}
+#rec{font-size:20px;color:#ffe14d;animation:bob .7s ease-in-out infinite;text-shadow:0 0 14px #ff3d81}
+#near{font-size:20px}
+#bCont{font-size:19px;padding:13px 22px;white-space:nowrap}
+@media (orientation:portrait){#result.rv #card{width:min(100%,32vh,420px);min-width:150px}}
+body:has(#result:not(.hide)) #toast{top:calc(4px + var(--st));bottom:auto}
+.three{grid-template-columns:repeat(3,1fr)}
+.three .btn{padding:12px 2px;font-size:15px;white-space:nowrap}
+@media (orientation:landscape){#combo{right:auto;left:calc(12px + var(--sl));top:calc(66px + var(--st))}}
+.pulse{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.dot{position:relative}.dot::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#ff3b30;border:2px solid #fff;animation:pulse .8s infinite}
+.xp{width:100%;height:10px;border-radius:9px;background:linear-gradient(90deg,#ffe14d var(--p),rgba(255,255,255,.15) var(--p))}
+.wheelwrap{position:relative;width:min(68vw,42vh,260px);aspect-ratio:1}
+#wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 0 30px #ff3d81;background:conic-gradient(#ff4d8d 0 45deg,#ffa62b 0 90deg,#3a86ff 0 135deg,#8338ec 0 180deg,#2ec4b6 0 225deg,#ff006e 0 270deg,#4361ee 0 315deg,#d4a000 0);transition:transform 3s cubic-bezier(.12,.75,.1,1)}
+#wheel span{position:absolute;left:50%;top:50%;width:64px;margin:-12px 0 0 -32px;font-size:15px;text-align:center;text-shadow:0 1px 4px #000}
+.pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:30px;z-index:1;text-shadow:0 0 6px #000}
+#hand2{position:fixed;left:50%;top:58%;z-index:5;pointer-events:none;font-size:52px;animation:swipe 1.4s ease-in-out infinite}
+@keyframes swipe{0%{transform:translate(-90px,30px);opacity:0}20%{opacity:1}75%{opacity:1;transform:translate(40px,-20px)}100%{opacity:0;transform:translate(40px,-20px) scale(.8)}}
 </style>
 </head>
 <body>
@@ -98,6 +140,12 @@ body.touch #tray{bottom:calc(150px + var(--sb))}
 <div id="tip" class="hide">👆↔️ 💣 🎨</div>
 </div>
 <div id="pop"></div>
+<div id="floats"></div>
+<div id="combo" class="hide"></div>
+<div id="edge" class="hide"></div>
+<div id="hand2" class="hide">👆</div>
+<canvas id="fx"></canvas>
+<div id="over" class="screen hide"><div class="box panel" id="overBox"></div></div>
 <div id="cap">회색 도시 100% 칠하기</div>
 <div id="stick" class="hide"><div id="knob"></div></div>
 <button id="fire" class="hide" aria-label="throw">💣</button>
@@ -112,7 +160,9 @@ body.touch #tray{bottom:calc(150px + var(--sb))}
 </div></div>
 <div id="slots" class="screen hide"><div class="box"><div style="font-size:28px">💾</div><div class="row" id="slotList"></div><button class="btn" id="bBack">⬅️</button></div></div>
 <div id="result" class="screen hide"><div class="box panel" style="max-width:480px">
-<div id="stars"></div><div id="score"></div><div id="mission"></div>
+<div id="stars"></div><div id="rec" class="hide">🏆 신기록!</div><div id="score"></div><div id="mission"></div>
+<div id="near" class="hide"></div>
+<button class="big hide" id="bCont"></button>
 <img id="card" alt="score card">
 <div>👫 친구 태그하고 기록을 겨뤄요</div>
 <div class="row"><button class="big" id="bRetry">🔁</button><button class="big hide" id="bNext">⏭️</button></div>
@@ -121,6 +171,8 @@ body.touch #tray{bottom:calc(150px + var(--sb))}
 <div id="settings" class="screen hide"><div class="box panel" style="max-width:340px">
 <div style="font-size:26px">⚙️</div>
 <div class="tog">🔊 소리<button data-k="sound"></button></div>
+<div class="tog">🎵 배경음악<button data-k="music"></button></div>
+<div class="tog">📱 진동<button data-k="vib"></button></div>
 <div class="tog">✨ 블룸<button data-k="bloom"></button></div>
 <div class="tog">📳 흔들림<button data-k="shake"></button></div>
 <div class="tog">⚡ 번쩍임<button data-k="flash"></button></div>
@@ -139,7 +191,7 @@ const TAU=Math.PI*2;
 const GOAL=.7,AUTOFULL=.88,BOMBS=6,RADIUS=3.6,HALF=8;
 
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const opt=Object.assign({sound:true,bloom:true,shake:true,flash:true},store.get('cb_opt',{}));
+const opt=Object.assign({sound:true,bloom:true,shake:true,flash:true,music:true,vib:true},store.get('cb_opt',{}));
 const slots=store.get('cb_slots',[null,null,null]);
 let slot=-1;
 
@@ -608,7 +660,7 @@ if(!AC||AC.state!=='running')return;
 const step=G.fever>0?.15:.22;
 if(bgmNext<AC.currentTime)bgmNext=AC.currentTime+.05;
 while(bgmNext<AC.currentTime+.25){
-if(opt.sound){
+if(opt.sound&&opt.music){
 const ch=CHORDS[(beat>>3)%4],s=beat%8;
 if(s===0||s===3||s===6)tone(ch[0],.32,'triangle',.16,bgmNext);
 tone(ch[1+[0,1,2,1,0,2,1,2][s]]*(G.fever>0?2:1),.18,'sine',.055,bgmNext);
@@ -622,7 +674,7 @@ const sndThrow=()=>{noise(.28,400,3200,.22);tone(260,.25,'sine',.12,0,620)};
 const sndSplat=(big)=>{noise(big?.6:.35,big?3500:2400,140,big?.55:.4);tone(big?150:190,big?.5:.28,'sine',.45,0,38)};
 const sndArp=(n,base)=>{if(!AC)return;const s=[0,4,7,12,16,19,24,28,31,36];for(let i=0;i<n;i++)tone(base*Math.pow(2,s[i%s.length]/12),.35,'triangle',.14,AC.currentTime+i*.065)};
 
-const G={screen:'title',left:BOMBS,stage:1,ci:0,time:0,clock:0,hitstop:0,slow:0,flash:0,fever:0,fevered:false,feverQ:0,feverT:0,finished:false,finaleT:0,overT:0,paused:false,auto:false,autoT:0,reel:0,dragging:false,aiming:false,capT:1.6,thrown:0,cool:0,shooting:false,wipe:false,mode:'adventure',tray:[],sel:0,boost:0,score:0,chain:0,clock60:60,special:false};
+const G={screen:'title',left:BOMBS,stage:1,ci:0,time:0,clock:0,hitstop:0,slow:0,flash:0,fever:0,fevered:false,feverQ:0,feverT:0,finished:false,finaleT:0,overT:0,paused:false,auto:false,autoT:0,reel:0,dragging:false,aiming:false,capT:1.6,thrown:0,cool:0,shooting:false,wipe:false,mode:'adventure',tray:[],sel:0,boost:0,burst:0,burstT:0,combo:0,maxCombo:0,hitX:0,hitZ:0,party:0,partyR:0,partyT:0,cont:0,cntT:0,cntTo:0,cntPre:'',cntSuf:'',pendingXp:0,score:0,chain:0,clock60:60,special:false};
 const aim=new THREE.Vector3(0,.2,0),start=new THREE.Vector3();
 
 function popup(t){if(G.screen!=='play')return;const e=$('pop');e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
@@ -637,8 +689,9 @@ drops.mesh.instanceMatrix.needsUpdate=true;sparks.mesh.instanceMatrix.needsUpdat
 for(let i=0;i<rings.length;i++){rings[i].live=false;rings[i].m.visible=false}
 pillar.visible=false;
 buildCity(G.auto||G.shooting||G.screen==='title'?stageDef(G.stage):modeDef(G.mode,G.stage));
-G.tray=def.tray.map(o=>({t:o.t,n:o.n}));G.sel=0;G.boost=0;G.chain=0;
-G.left=def.bombs;
+G.tray=def.tray.map(o=>({t:o.t,n:o.n+upOf('s')}));G.sel=0;G.boost=0;G.chain=0;G.burst=0;G.combo=0;G.maxCombo=0;G.party=0;G.cont=0;G.cntT=0;
+G.left=def.bombs+upOf('b');
+$('combo').classList.add('hide');
 $('goal').style.left=def.goal*100+'%';G.ci=0;G.hitstop=0;G.slow=0;G.flash=0;G.fever=0;G.fevered=false;G.feverQ=0;G.finished=false;G.finaleT=0;G.overT=0;G.thrown=0;G.cool=0;G.dragging=false;G.aiming=false;
 shake=0;view.zoom=0;view.zoomV=0;view.orbit=0;
 aim.set(0,.2,0);
@@ -656,12 +709,13 @@ if(!hud.dirty&&p===hud.pct&&G.left===hud.left&&sec===hud.sec)return;
 hud.dirty=false;hud.pct=p;hud.left=G.left;hud.sec=sec;
 $('pct').textContent=p+'%';
 $('bar').style.transform='scaleX('+p/100+')';
-const left=Math.max(0,G.left),max=def?def.bombs:BOMBS;
+const left=Math.max(0,G.left),max=def?def.bombs+upOf('b'):BOMBS;
 $('bombs').textContent=G.auto?'💣 ∞':G.mode==='time'?'⏱️ '+sec+' · 🎨 '+(G.score+paintedCount):(left>8?'💣 × '+left:'💣'.repeat(left)+'▫️'.repeat(Math.max(0,max-left)))+(G.mode==='endless'?' · 🏙️ '+G.score:'')+(def&&def.wind?' 💨':'');
 $('stage').textContent=G.mode==='adventure'?WORLDS[def.w].i+' '+G.stage:MODES.find(o=>o.k===G.mode).i;
 $('bAuto').classList.toggle('on',G.auto);
 $('tip').classList.toggle('hide',!(G.screen==='play'&&G.thrown===0&&!G.auto&&!photo&&G.stage<3&&G.mode==='adventure'));
 drawTray();
+$('hand2').classList.toggle('hide',$('tip').classList.contains('hide'));
 }
 
 function launchPoint(out){
@@ -759,6 +813,8 @@ let lastSplat=0;
 function blast(p,r,ci,big,small,inner,pierce){
 const color=PALETTE[ci];
 if(G.boost>0&&!small){r*=1.35;G.boost--}
+r*=1+.04*upOf('r');G.hitX=p.x;G.hitZ=p.z;
+if(!small)buzz(big?45:18);
 paintAt(p.x,p.y,p.z,r,ci,16,false,inner,pierce);
 splash(p,color,small?22:big?90:55,big?1.25:small?.75:1);
 ring(p.x,p.y+.25,p.z,r*1.25,color,.55,0);
@@ -780,7 +836,7 @@ function hitProp(b,ci){
 const say=t=>{if(G.screen==='play'&&!photo&&!G.shooting)toast(t)};
 b.alive=false;b.g.visible=false;
 const at=v3.set(b.x,b.y,b.z);
-if(G.screen==='play'){popup(PROPI[b.type]+'💥')}
+if(G.screen==='play'){popup(PROPI[b.type]+'💥');floatText(b.x,b.y+1,b.z,PROPI[b.type]+' 팡!','#ffe14d');G.hitstop=Math.max(G.hitstop,.05);confetti(12,.5,.35)}
 const chain=(r,d)=>{const nb=launch(at,r,(ci+1+Math.floor(Math.random()*4))%6,at,d,0,false,0);if(nb){nb.g.visible=false;nb.vis=false}G.chain++};
 if(b.type==='balloon'){chain(3.8,.28);bump('balloon',1)}
 else if(b.type==='barrel'){chain(3.4,.34);bump('barrel',1)}
@@ -835,7 +891,7 @@ pillar.visible=true;
 for(let i=0;i<12;i++)ring(0,.5+i*.04,0,8+i*1.7,PALETTE[i%6],1.2,i*.09);
 for(let k=0;k<12;k++){const a=k/12*TAU;v3.set(Math.cos(a)*5.5,1,Math.sin(a)*5.5);splash(v3,PALETTE[k%6],36,1.2)}
 for(let k=0;k<props.length;k++){if(props[k].type!=='balloon'){props[k].alive=false;props[k].g.visible=false}}
-popup('🌈 100% 🌈');
+popup('🌈 100% 🌈');celebrate(3.5);confetti(140,.5,.4);buzz([60,40,60,40,120]);
 sndSplat(true);sndArp(10,523);
 }
 
@@ -878,7 +934,16 @@ bump('chain',pc,true);
 coins=Math.floor(pc/3);s=pc>=90?3:pc>=65?2:pc>=40?1:0;
 head=pc+'%';sub='💥 '+G.chain+' 연쇄';clear=false;
 }
-if(data){data.coins+=coins;checkAwards()}
+let rec=false,chestOk=false;
+if(data){
+coins=Math.round(coins*(1+.1*upOf('c')));
+const key=G.mode==='adventure'?'a'+G.stage:G.mode,val=G.mode==='time'?G.score+paintedCount:G.mode==='endless'?G.score:pc;
+data.rec=data.rec||{};
+rec=data.rec[key]>0&&val>data.rec[key];
+data.rec[key]=Math.max(data.rec[key]||0,val);
+if(clear&&G.mode==='adventure'){data.clearN++;chestOk=true}
+data.coins+=coins;checkAwards();
+}
 G.screen='result';
 $('stars').textContent='⭐'.repeat(s)+'☆'.repeat(3-s);
 $('score').textContent=(s?'':'😵 ')+head;
@@ -888,6 +953,7 @@ $('result').classList.remove('hide');
 $('tip').classList.add('hide');
 drawTray();
 makeCard(head,s);
+resultFx(s,clear,rec,coins,chestOk);
 if(s)sndArp(6,440);else tone(220,.5,'sawtooth',.12,0,80);
 }
 function makeCard(p,s){
@@ -917,6 +983,8 @@ setTimeout(()=>URL.revokeObjectURL(u),4000);
 
 function setScreen(s){
 G.screen=s;
+if(s==='play'||s==='title'||s==='slots')clearModals();
+if(s!=='play'){$('combo').classList.add('hide');$('hand2').classList.add('hide')}
 $('title').classList.toggle('hide',s!=='title');
 $('slots').classList.toggle('hide',s!=='slots');
 $('menu').classList.toggle('hide',s!=='menu');
@@ -940,7 +1008,7 @@ const el=document.createElement('div');el.className='panel slot';
 const f=d?freshData(d):null;
 el.innerHTML=f?'<b>💾 '+(i+1)+'</b><div>🏙️ '+Math.min(100,f.stage)+'/100 · ⭐ '+starSum(f)+'</div><small>🪙 '+f.coins+'</small>':'<b>➕ '+(i+1)+'</b><div>새 도시</div><small>&nbsp;</small>';
 const go=document.createElement('button');go.className='btn';go.textContent='▶';
-go.onclick=()=>{slot=i;data=freshData(slots[i]);data.stage=clamp(data.stage,1,100);save();applySkin();openMenu('lobby')};
+go.onclick=()=>{slot=i;data=freshData(slots[i]);data.stage=clamp(data.stage,1,100);save();applySkin();openMenu('lobby');attendance()};
 el.appendChild(go);
 if(d){
 const del=document.createElement('button');del.className='btn';del.textContent='🗑️';
@@ -1038,7 +1106,7 @@ const closeSet=()=>{G.paused=false;$('settings').classList.add('hide')};
 $('bSet').onclick=openSet;$('bSet2').onclick=openSet;$('bClose').onclick=closeSet;
 $('bStart').onclick=()=>{buildSlots();setScreen('slots')};
 $('bBack').onclick=()=>setScreen('title');
-const home=()=>{G.auto=false;G.mode='adventure';if(data){G.stage=Math.min(100,data.stage);checkAwards();openMenu('lobby')}else{G.stage=1;resetStage();setScreen('title')}};
+const home=()=>{flushXp();G.auto=false;G.mode='adventure';if(data){G.stage=Math.min(100,data.stage);checkAwards();openMenu('lobby')}else{G.stage=1;resetStage();setScreen('title')}};
 $('bHome').onclick=home;$('bMenu').onclick=home;
 $('bAuto').onclick=()=>setAuto(!G.auto);
 $('bDemo').onclick=()=>setAuto(true);
@@ -1046,6 +1114,7 @@ $('bPhoto').onclick=cyclePhoto;
 $('pexit').onclick=cyclePhoto;
 const retry=()=>startRun(G.mode,G.stage);
 $('bRetry').onclick=retry;
+$('bCont').onclick=revive;
 const next=()=>startRun('adventure',Math.min(100,G.stage+1));
 $('bNext').onclick=next;
 $('bSave').onclick=()=>{if(cardBlob)download(cardBlob,'colorbomb_score.png')};
@@ -1216,7 +1285,7 @@ if(!C.painted[i]){C.painted[i]=1;paintedCount++}
 const ci=C.next[i],p=PALETTE[ci],k=C.b[i]?.98:.9;
 C.ci[i]=ci;
 setColor(i,p.r*k+.03,p.g*k+.03,p.b*k+.03);
-C.glow[i]=1;C.vel[i]=9;waved++;
+C.glow[i]=1;C.vel[i]=9;waved++;G.burst++;G.burstT=.3;
 if(quality<2&&Math.random()<.07)emit(sparks,C.x[i],C.y[i]+.7,C.z[i],0,2+Math.random()*3,0,.6,.06,0,p.r*1.5,p.g*1.5,p.b*1.5);
 }
 if(C.glow[i]>0||C.pop[i]!==0||C.vel[i]!==0){
@@ -1231,6 +1300,9 @@ setMatrix(i);
 }
 }
 if(waved&&G.clock-lastNote>.07){lastNote=G.clock;tone(523*Math.pow(2,[0,2,4,7,9,12][Math.floor(Math.random()*6)]/12),.16,'sine',.07)}
+if(G.burst&&!G.finished){G.burstT-=dt;if(G.burstT<=0&&G.screen==='play')endBurst()}
+updateParty(rdt);
+$('edge').classList.toggle('hide',!(G.fever>0&&G.screen==='play'&&!photo&&opt.flash));
 updateProps(dt);
 updatePool(drops,dt);
 updatePool(sparks,dt);
@@ -1341,6 +1413,7 @@ requestAnimationFrame(frame);
 const raw=(now-last)/1000;last=now;
 if(frozen||G.shooting)return;
 const rdt=Math.min(.05,Math.max(0,raw));
+updateFx(rdt);
 const dt=update(rdt);
 render(dt);
 if(raw<.25&&!photo){
@@ -1373,7 +1446,8 @@ const AWARDS=[
 ['endless','♾️','무한 연속 도시',[2,5,10]],
 ['chain','💥','연쇄 최고 %',[40,70,100]],
 ['daily','📅','오늘의 도시 완료',[1,7,30]],
-['missions','🎯','보너스 임무',[1,15,50,100]]];
+['missions','🎯','보너스 임무',[1,15,50,100]],
+['combo','⚡','최고 콤보',[3,5,8]]];
 const MODES=[{k:'time',i:'⏱️',n:'타임어택',d:'60초 동안 많이 칠하기'},{k:'endless',i:'♾️',n:'무한 도시',d:'75% 넘기고 다음 도시'},{k:'daily',i:'📅',n:'오늘의 도시',d:'하루 한 번 새 도시'},{k:'chain',i:'💥',n:'한 방 연쇄',d:'폭탄 하나로 연쇄'}];
 const MISSIONS=[
 {i:'💣',t:'폭탄 1개 이상 남기기',ok:()=>G.left>=1},
@@ -1383,7 +1457,7 @@ const MISSIONS=[
 const missionOf=n=>MISSIONS[n%MISSIONS.length];
 let data=null;
 function freshData(d){
-return Object.assign({stage:1,stars:{},best:0,coins:0,shape:0,trail:0,own:{s0:1,t0:1},stat:{},got:{},boss:{},mis:{},day:0,dayBest:0},d||{});
+return Object.assign({xp:0,lv:1,up:{},streak:0,last:0,chests:0,clearN:0,dq:null,wheel:0,turn:0,free:0,starGot:0,box:0,stage:1,stars:{},best:0,coins:0,shape:0,trail:0,own:{s0:1,t0:1},stat:{},got:{},boss:{},mis:{},day:0,dayBest:0},d||{});
 }
 function save(){if(slot>=0){slots[slot]=data;store.set('cb_slots',slots)}}
 const starSum=d=>Object.values(d.stars||{}).reduce((a,b)=>a+b,0);
@@ -1421,12 +1495,27 @@ let menuView='lobby',mapWorld=0;
 const btn=(act,arg,html,cls,off)=>'<button class="'+(cls||'btn')+'" data-a="'+act+'" data-v="'+arg+'"'+(off?' disabled':'')+'>'+html+'</button>';
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const VIEWS={
+quests(){
+const q=quests(),all=q.every(x=>x.o.got);
+return'<div>🎯 오늘의 미션</div><div class="list">'+q.map((x,i)=>'<div class="line"><b>'+x.i+'</b><span>'+x.n+' '+x.v+'/'+x.max+'<i style="--p:'+x.v/x.max*100+'%"></i></span>'+(x.o.got?'✅':btn('claim',i,'🪙80','btn'+(x.done?' pulse':''),!x.done))+'</div>').join('')+'</div>'
++(all&&!data.dq.all?btn('allclaim','','🎁 전부 완료 황금 상자','big pulse'):'<small>'+(data.dq.all?'내일 새 미션이 열려요':'3개를 다 하면 황금 상자')+'</small>')+btn('view','lobby','⬅️');
+},
+wheel(){
+return'<div>🎡 행운의 룰렛</div><div class="chip">🪙 '+data.coins+'</div><div class="wheelwrap"><div class="pin">🔻</div><div id="wheel" style="transform:rotate('+data.turn+'deg)">'+WHEEL.map((w,i)=>'<span style="transform:rotate('+(i*45+22.5)+'deg) translateY(calc(min(68vw,42vh,260px) * -.34))">'+w[0]+'</span>').join('')+'</div></div>'+btn('spin','',data.wheel!==today()?'무료 돌리기':'🪙100 돌리기','big')+btn('view','lobby','⬅️');
+},
+upgrade(){
+return'<div>⬆️ 강화</div><div class="chip">🪙 '+data.coins+'</div><div class="list">'+UPG.map((u,i)=>{const l=data.up[u.k]||0;return'<div class="line"><b>'+u.i+'</b><span>'+u.n+' Lv.'+l+'/'+u.max+'<br><small>'+u.d+'</small><i style="--p:'+l/u.max*100+'%"></i></span>'+(l>=u.max?'MAX':btn('up',i,'🪙'+u.c(l),'btn',data.coins<u.c(l)))+'</div>'}).join('')+'</div><small>오늘의 도시·한 방 연쇄에는 적용되지 않아요</small>'+btn('view','lobby','⬅️');
+},
 lobby(){
 const d=data,w=WORLDS[Math.floor((Math.min(100,d.stage)-1)/10)];
-return'<div class="chip">🪙 '+d.coins+' · ⭐ '+starSum(d)+'/300</div>'
+const sc=starChests(),cl=claimable();
+return'<div class="chip">Lv.'+d.lv+' · 🪙 '+d.coins+' · ⭐ '+starSum(d)+'/300'+(d.streak>1?' · 🔥'+d.streak+'일':'')+'</div><div class="xp" style="--p:'+Math.floor(d.xp/needXp(d.lv)*100)+'%"></div>'
++(d.box>0?btn('box','','🎁 안 연 상자 '+d.box+'개','big pulse'):'')
++(sc>0?btn('starchest','','🌟 별 상자 열기 ('+sc+')','big pulse'):'<small>🌟 별 상자까지 ⭐'+(12-starSum(d)%12)+'</small>')
 +btn('play',Math.min(100,d.stage),'▶ '+w.i+' 스테이지 '+Math.min(100,d.stage),'big')
 +btn('view','map','🗺️ 모험 지도 · 10월드 100스테이지','btn wide')
 +'<div class="grid two">'+MODES.map(m=>btn('mode',m.k,'<b>'+m.i+'</b>'+m.n+'<small>'+m.d+'</small>','tile')).join('')+'</div>'
++'<div class="grid three">'+btn('view','quests','🎯 오늘 미션','btn'+(cl?' dot':''))+btn('view','wheel','🎡 룰렛','btn'+(d.wheel!==today()?' dot':''))+btn('view','upgrade','⬆️ 강화')+'</div>'
 +'<div class="row">'+btn('view','shop','🎨 상점')+btn('view','album','📖 도감')+btn('view','awards','🏆 업적')+btn('set','','⚙️')+btn('title','','🏠')+'</div>';
 },
 map(){
@@ -1459,13 +1548,19 @@ $('menu').scrollTop=0;
 }
 $('menu').addEventListener('click',e=>{
 const b=e.target.closest('button[data-a]');
-if(!b||b.disabled)return;
+if(!b||b.disabled||spinning)return;
 const a=b.dataset.a,v=b.dataset.v;
 if(a==='view'){if(v==='map')mapWorld=Math.floor((Math.min(100,data.stage)-1)/10);openMenu(v)}
 else if(a==='world'){mapWorld=+v;openMenu('map')}
 else if(a==='play')startRun('adventure',+v);
 else if(a==='mode')startRun(v);
 else if(a==='set')openSet();
+else if(a==='spin')spin();
+else if(a==='claim'){const x=quests()[+v];if(x.done&&!x.o.got){x.o.got=1;reward(80);sndArp(6,660);confetti(50,.5,.5);openMenu('quests')}}
+else if(a==='allclaim'){if(!data.dq.all&&quests().every(x=>x.o.got)){data.dq.all=1;openChest(true,()=>openMenu('quests'))}}
+else if(a==='box'){if(data.box>0)openChest(false,()=>openMenu('lobby'),true)}
+else if(a==='starchest'){if(starChests()>0){data.starGot++;openChest(true,()=>openMenu('lobby'))}}
+else if(a==='up'){const u=UPG[+v],l=data.up[u.k]||0;if(l<u.max&&data.coins>=u.c(l)){data.coins-=u.c(l);data.up[u.k]=l+1;save();sndArp(8,440);confetti(40,.5,.5);buzz(30);openMenu('upgrade')}}
 else if(a==='title'){data=null;slot=-1;setScreen('title')}
 else if(a==='buy'){
 const kind=v[0],i=+v.slice(1),item=(kind==='s'?SHAPES:TRAILS)[i];
@@ -1475,7 +1570,7 @@ save();applySkin();openMenu('shop');
 }
 });
 function modeDef(mode,n){
-if(mode==='adventure')return stageDef(n);
+if(mode==='adventure'){const d=stageDef(n);if(n===2)d.tray=[{t:1,n:1}];if(n===3)d.tray=[{t:11,n:1}];return d}
 if(mode==='daily'){const t=today(),d=stageDef(11+t%89);d.n=t%100000;d.tray=[{t:1+t%10,n:2},{t:1+(t+4)%10,n:1}];d.bombs=6;return d}
 if(mode==='chain'){const d=stageDef(1+Math.floor(Math.random()*99));d.layout=d.w*3%10;d.boss=false;d.props=['balloon','balloon','balloon','balloon','barrel','barrel','barrel','barrel','barrel','barrel','portal','portal','prism'];d.shield=false;d.wind=0;d.tray=[{t:1,n:1},{t:8,n:1},{t:3,n:1}];d.bombs=1;return d}
 const d=stageDef(1+Math.floor(Math.random()*99));
@@ -1485,6 +1580,7 @@ if(mode==='time'){d.props=d.props.filter(p=>p!=='sponge');d.shield=false}
 return d;
 }
 function startRun(mode,n){
+flushXp();
 G.mode=mode;
 if(mode==='adventure')G.stage=n;
 G.score=0;G.chain=0;G.clock60=60;
@@ -1519,6 +1615,204 @@ tone(660,.1,'triangle',.12);
 }
 $('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-i]');if(b){e.preventDefault();audioInit();selectBomb(+b.dataset.i)}});
 
+const UPG=[{k:'r',i:'💥',n:'폭발 범위',d:'범위 +4%',max:10,c:l=>80+l*60},{k:'b',i:'💣',n:'추가 폭탄',d:'시작 폭탄 +1',max:3,c:l=>400+l*500},{k:'c',i:'🪙',n:'코인 보너스',d:'코인 +10%',max:10,c:l=>100+l*80},{k:'s',i:'🎆',n:'특수 폭탄 지참',d:'특수 폭탄 +1',max:3,c:l=>300+l*400}];
+const upOf=k=>data&&!G.auto&&!G.shooting&&G.screen!=='title'&&G.mode!=='daily'&&G.mode!=='chain'?data.up[k]||0:0;
+const CALL=['좋아!','멋져!','대박!','환상적!!','전설!!!','색의 신!!!'];
+const needXp=l=>l<2?25:20+l*25;
+const xy=new THREE.Vector3(),floats=[],FCOL=['#ff4d8d','#ffa62b','#ffe14d','#4ee68f','#40ccff','#a37bff'];
+for(let i=0;i<8;i++){const s=document.createElement('span');$('floats').appendChild(s);floats.push(s)}
+let floatI=0,comboId=0;
+function floatText(x,y,z,text,color){
+if(photo||G.shooting)return;
+xy.set(x,y,z).project(camera);
+const s=floats[floatI=(floatI+1)%floats.length];
+s.textContent=text;s.style.color=color;
+s.style.left=clamp((xy.x+1)*50,12,88)+'%';s.style.top=clamp((1-xy.y)*50,18,78)+'%';
+s.classList.remove('go');void s.offsetWidth;s.classList.add('go');
+}
+function buzz(p){if(opt.vib&&!G.auto&&!G.shooting&&navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(p)}
+function showCombo(){
+const e=$('combo');
+if(G.combo<2||photo){e.classList.add('hide');return}
+e.innerHTML='<b>x'+G.combo+'</b> COMBO';e.classList.remove('hide');e.style.animation='none';void e.offsetWidth;e.style.animation='';
+clearTimeout(comboId);comboId=setTimeout(()=>e.classList.add('hide'),2600);
+}
+function endBurst(){
+const n=G.burst;G.burst=0;
+if(n<12){G.combo=0;showCombo();return}
+G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
+const tier=Math.min(CALL.length-1,Math.floor(n/45)+(G.combo>2?1:0));
+floatText(G.hitX,3,G.hitZ,CALL[tier]+' +'+n*10*G.combo,FCOL[tier]);
+showCombo();
+tone(440*Math.pow(2,Math.min(12,G.combo*2)/12),.22,'square',.06);
+if(tier>=3){shake=Math.max(shake,.7);G.flash=Math.max(G.flash,.16);buzz([20,30,40]);confetti(40,.5,.4)}
+if(G.combo>=3&&G.screen==='play'&&!G.auto)bump('combo',G.combo,true);
+}
+function celebrate(sec){G.party=sec;G.partyR=0;G.partyT=0}
+function updateParty(dt){
+if(G.party<=0)return;
+G.party-=dt;
+const r0=G.partyR;G.partyR+=dt*16;
+if(r0<13)for(let i=0;i<C.n;i++){const d=Math.hypot(C.x[i],C.z[i]);if(d>=r0&&d<G.partyR){C.vel[i]=8;C.glow[i]=.8}}
+G.partyT-=dt;
+if(G.partyT<=0){
+G.partyT=.22;
+const k=Math.floor(Math.random()*6);
+v4.set((Math.random()-.5)*16,6+Math.random()*6,(Math.random()-.5)*12);
+splash(v4,PALETTE[k],34,.9);ring(v4.x,v4.y,v4.z,2.6,PALETTE[(k+2)%6],.5,0);
+tone(700+Math.random()*700,.3,'sine',.05,0,200);noise(.18,5000,600,.08);
+}
+}
+const fx=$('fx'),fxc=fx.getContext('2d'),NC=160,cx=new Float32Array(NC),cy=new Float32Array(NC),cvx=new Float32Array(NC),cvy=new Float32Array(NC),cl=new Float32Array(NC),ck=new Uint8Array(NC);
+let confI=0,fxLive=false;
+function confetti(n,px,py){
+if(photo||G.shooting)return;
+if(fx.width!==innerWidth||fx.height!==innerHeight){fx.width=innerWidth;fx.height=innerHeight}
+for(let j=0;j<n;j++){
+const i=confI=(confI+1)%NC,a=Math.random()*TAU,s=120+Math.random()*380;
+cx[i]=fx.width*px;cy[i]=fx.height*py;cvx[i]=Math.cos(a)*s;cvy[i]=Math.sin(a)*s-260;cl[i]=1.2+Math.random();ck[i]=Math.floor(Math.random()*6);
+}
+fxLive=true;
+}
+function updateFx(dt){
+if(G.cntT>0){
+G.cntT=Math.max(0,G.cntT-dt);
+$('score').textContent=G.cntPre+Math.round(G.cntTo*(1-Math.pow(G.cntT/.9,3)))+G.cntSuf;
+}
+if(!fxLive)return;
+fxc.clearRect(0,0,fx.width,fx.height);
+let any=false;
+for(let i=0;i<NC;i++){
+if(cl[i]<=0)continue;
+cl[i]-=dt;cvy[i]+=620*dt;cvx[i]*=1-dt;cx[i]+=cvx[i]*dt;cy[i]+=cvy[i]*dt;any=true;
+fxc.fillStyle=FCOL[ck[i]];
+const w=8*Math.abs(Math.sin(cl[i]*9+i))+2;
+fxc.fillRect(cx[i],cy[i],w,12);
+}
+fxLive=any;
+}
+const modals=[];
+let modalOpen=false;
+function modal(html,ok,onOpen){modals.push({html,ok,onOpen});if(!modalOpen)nextModal()}
+function nextModal(){
+const m=modals.shift();
+modalOpen=!!m;
+$('over').classList.toggle('hide',!m);
+if(!m)return;
+$('overBox').innerHTML=m.html+'<button class="big" id="overOk">'+(m.ok||'✔️')+'</button>';
+const go=$('overOk');
+go.onclick=()=>{audioInit();if(m.onOpen){const f=m.onOpen;m.onOpen=null;f(go)}else nextModal()};
+}
+function clearModals(){modals.length=0;nextModal()}
+function reward(c){data.coins+=c;save()}
+function openChest(gold,done,banked){
+const locked=SHAPES.map((s,i)=>['s'+i,s,0]).concat(TRAILS.map((s,i)=>['t'+i,s,1])).filter(o=>!data.own[o[0]]);
+const first=!data.chests;
+modal('<div class="ttl">'+(gold?'🌟 황금 상자':'🎁 보상 상자')+'</div><div class="chest'+(gold?' gold':'')+'" id="chest">🎁</div><div id="loot">눌러서 열기</div>','🔓 열기',go=>{
+data.chests++;
+if(banked)data.box=Math.max(0,data.box-1);
+let text,icon;
+if(locked.length&&(first||Math.random()<(gold?.45:.08))){
+const o=locked[first?0:Math.floor(Math.random()*locked.length)];
+data.own[o[0]]=1;data[o[2]?'trail':'shape']=+o[0].slice(1);applySkin();icon=o[1].i;text='새 '+(o[2]?'꼬리 효과':'폭탄 모양')+' · '+o[1].n+'!';
+}else{
+const roll=Math.random(),c=Math.round((gold?150:30)*(roll<.06?5:roll<.3?2:1)*(1+.1*(data.up.c||0)));
+data.coins+=c;icon=roll<.06?'💰':'🪙';text=(roll<.06?'잭팟! ':'')+'+'+c+'🪙';
+}
+save();
+$('chest').textContent=icon;$('chest').classList.add('open');$('loot').textContent=text;
+go.textContent='✔️';sndArp(10,523);buzz([30,40,60]);confetti(90,.5,.45);
+if(done)done();
+});
+}
+function addXp(v){
+data.xp+=v;
+while(data.xp>=needXp(data.lv)){
+data.xp-=needXp(data.lv);data.lv++;
+const c=40+data.lv*10;data.coins+=c;
+modal('<div class="ttl rainbow">LEVEL UP!</div><div class="chest open">⭐</div><div>Lv.'+data.lv+' · +'+c+'🪙</div>');
+}
+save();
+}
+function flushXp(){if(!data||!G.pendingXp)return;const v=G.pendingXp;G.pendingXp=0;addXp(v)}
+const DAYR=[50,80,120,160,220,300,600];
+function attendance(){
+if(!data||data.last===today())return;
+const y=new Date();y.setDate(y.getDate()-1);
+const yk=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();
+data.streak=data.last===yk?data.streak+1:1;data.last=today();
+const d=(data.streak-1)%7;
+data.coins+=DAYR[d];save();
+modal('<div class="ttl">📅 출석 '+data.streak+'일째</div><div class="grid four">'+DAYR.map((c,i)=>'<div class="tile'+(i<d?' dim':i===d?' on pulse':'')+'"><b>'+(i===6?'🎁':'🪙')+'</b><small>'+(i+1)+'일 · '+c+'</small></div>').join('')+'</div><div>+'+DAYR[d]+'🪙 받았어요</div>');
+if(d===6)openChest(true);
+}
+const QUESTS=[['throws','💣','폭탄 던지기',20],['cells','🎨','블록 칠하기',1500],['clears','🏙️','도시 통과',3],['fever','🔥','피버 발동',3],['balloon','🎈','풍선 터뜨리기',8],['special','🎆','특수 폭탄 쓰기',5],['barrel','🛢️','물감통 터뜨리기',3],['gadget','🛸','장치 맞히기',2]];
+function quests(){
+const t=today();
+if(!data.dq||data.dq.day!==t){
+const list=[];
+for(let i=0;i<3;i++){const q=QUESTS[(t+i*3)%QUESTS.length];list.push({k:q[0],base:data.stat[q[0]]||0,got:0})}
+data.dq={day:t,list,all:0};save();
+}
+return data.dq.list.map(o=>{const q=QUESTS.find(x=>x[0]===o.k),v=Math.min(q[3],(data.stat[o.k]||0)-o.base);return{o,i:q[1],n:q[2],max:q[3],v,done:v>=q[3]}});
+}
+const claimable=()=>quests().filter(q=>q.done&&!q.o.got).length;
+const starChests=()=>Math.floor(starSum(data)/12)-data.starGot;
+const WHEEL=[['🪙30',30],['🪙60',60],['🪙100',100],['🎁',0],['🪙40',40],['🪙200',200],['🪙50',50],['💰500',500]];
+let spinning=false;
+function spin(){
+if(spinning)return;
+const free=data.wheel!==today();
+if(!free&&data.coins<100){toast('🪙 부족해요');return}
+if(free)data.wheel=today();else data.coins-=100;
+spinning=true;
+const roll=Math.random(),k=roll<.04?7:roll<.12?5:roll<.24?3:[0,1,2,4,6][Math.floor(Math.random()*5)];
+data.turn=(Math.floor(data.turn/360)+5)*360+360-(k*45+22.5);
+if(WHEEL[k][1])data.coins+=WHEEL[k][1];
+save();
+const w=$('wheel');void w.offsetWidth;w.style.transform='rotate('+data.turn+'deg)';
+for(let i=0;i<18;i++)setTimeout(()=>tone(900,.04,'square',.05),i*i*9);
+setTimeout(()=>{
+spinning=false;
+if(menuView!=='wheel'||G.screen!=='menu')return;
+if(WHEEL[k][1]){modal('<div class="ttl">🎡</div><div class="chest open">'+(k===7?'💰':'🪙')+'</div><div>+'+WHEEL[k][1]+'🪙</div>');sndArp(8,523);confetti(70,.5,.45)}else openChest(true);
+openMenu('wheel');
+},3200);
+}
+function canRevive(){return G.mode==='adventure'&&data&&!G.auto&&!G.cont&&pctNow()>=def.goal-.2}
+function revive(){
+const free=data.free!==today();
+if(!free&&data.coins<60){toast('🪙 부족해요');return}
+if(free)data.free=today();else data.coins-=60;
+save();clearModals();
+G.cont=1;G.screen='play';setScreen('play');G.left+=2;G.overT=0;hud.dirty=true;updateHud();
+popup('💣 +2');sndArp(6,523);
+}
+function resultFx(s,clear,rec,coins,chestOk){
+$('combo').classList.add('hide');$('hand2').classList.add('hide');$('edge').classList.add('hide');
+$('stars').innerHTML=[0,1,2].map(i=>'<span style="animation-delay:'+(.3+i*.35)+'s">'+(i<s?'⭐':'☆')+'</span>').join('');
+for(let i=0;i<s;i++)setTimeout(()=>{if(G.screen!=='result')return;tone(660*Math.pow(2,i*4/12),.3,'triangle',.16);buzz(30);confetti(26,.3+i*.2,.28)},(.55+i*.35)*1000);
+const m=$('score').textContent.match(/^(\D*)(\d+)(.*)$/);
+if(m){G.cntPre=m[1];G.cntTo=+m[2];G.cntSuf=m[3];G.cntT=.9}
+$('rec').classList.toggle('hide',!rec);
+const p=pctNow(),rv=!clear&&canRevive(),gap=Math.ceil((def.goal-p)*100);
+$('near').classList.toggle('hide',!rv);
+$('bCont').classList.toggle('hide',!rv);$('result').classList.toggle('rv',rv);
+if(rv){$('near').textContent=gap>0?'😱 단 '+gap+'% 남았어요!':'😱 거의 다 됐어요!';$('bCont').textContent='💣+2 이어하기 · '+(data.free!==today()?'무료':'🪙60')}
+if(clear){celebrate(3);confetti(110,.5,.35);buzz([40,60,40,60,90])}
+if(data){
+const gold=chestOk&&data.clearN%5===0;
+G.pendingXp+=15+s*10+G.maxCombo*3;
+if(chestOk){data.box++;save()}
+setTimeout(()=>{if(G.screen!=='result')return;flushXp();if(chestOk&&data.box>0)openChest(gold,null,true)},1500);
+}
+}
+addEventListener('keydown',e=>{
+if(!modalOpen)return;
+e.stopImmediatePropagation();
+if((e.code==='Enter'||e.code==='Space')&&!e.repeat){e.preventDefault();$('overOk').click()}
+},true);
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 const title='무지개 물감|폭탄';
 let li=0;
 title.split('|').forEach(line=>{
@@ -1545,7 +1839,7 @@ G.hitstop=0;
 requestAnimationFrame(frame);
 setTimeout(()=>$('title').classList.remove('intro'),1600);
 
-window.CB={G,C,aim,view,pct:pctNow,findSpot,throwBomb,props,startRun,stageDef,selectBomb,get data(){return data},get def(){return def},
+window.CB={G,C,aim,view,clearModals,endStage,openMenu,confetti,pct:pctNow,findSpot,throwBomb,props,startRun,stageDef,selectBomb,get data(){return data},get def(){return def},
 freeze(v){frozen=v},step(s,draw){for(let i=0;i<Math.round(s*60);i++)update(1/60);if(draw!==false)render(1/60)},
 get quality(){return quality},get photo(){return photo},
 screenPos(x,y,z){const p=new THREE.Vector3(x,y,z).project(camera),r=canvas.getBoundingClientRect();return[r.left+(p.x+1)/2*r.width,r.top+(1-p.y)/2*r.height]},
