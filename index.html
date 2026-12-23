@@ -60,6 +60,8 @@ button:active{transform:scale(.93)}
 #pexit{position:fixed;right:calc(8px + var(--sr));top:calc(8px + var(--st));z-index:10;padding:9px 13px;transition:opacity .6s}
 #pexit.faded{opacity:0}
 #title,#slots{z-index:7}
+#title.intro .box{animation:appear .35s 1.1s both}
+@keyframes appear{from{opacity:0;transform:scale(.9)}}
 #title{background:radial-gradient(ellipse at 50% 45%,rgba(8,5,28,.72),rgba(8,5,28,0) 70%)}
 @media (orientation:landscape) and (max-height:600px){#result .box{display:grid;grid-template-columns:auto auto;column-gap:20px;row-gap:8px;align-items:center;justify-items:center;width:auto;max-width:100%!important;padding:12px 18px}#card{grid-column:1;grid-row:1/6;width:min(72vh,38vw);min-width:0}#result .box>:not(#card){grid-column:2}#stars{font-size:28px}#score{font-size:44px}}
 </style>
@@ -76,7 +78,7 @@ button:active{transform:scale(.93)}
 <div id="cap">회색 도시 100% 칠하기</div>
 <div id="stick" class="hide"><div id="knob"></div></div>
 <button id="fire" class="hide" aria-label="throw">💣</button>
-<div id="title" class="screen"><div class="box">
+<div id="title" class="screen intro"><div class="box">
 <div class="logo" id="logo"></div>
 <div style="font-size:30px">🏙️ ➜ 💣 ➜ 🌈</div>
 <button class="big" id="bStart">▶ 시작</button>
@@ -1100,6 +1102,7 @@ v3.set(-2,.2,1);surfaceY(v3);blast(v3,4.5,0,false);
 v3.set(4,.2,-3);surfaceY(v3);blast(v3,3.5,4,false);
 G.hitstop=0;
 requestAnimationFrame(frame);
+setTimeout(()=>$('title').classList.remove('intro'),1600);
 
 window.CB={G,C,aim,view,pct:pctNow,findSpot,throwBomb,balloons,
 freeze(v){frozen=v},step(s,draw){for(let i=0;i<Math.round(s*60);i++)update(1/60);if(draw!==false)render(1/60)},
