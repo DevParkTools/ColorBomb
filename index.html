@@ -145,6 +145,7 @@ body:has(#result:not(.hide)) #toast{top:calc(4px + var(--st));bottom:auto}
 #settings .box{max-width:620px!important}
 #settings .box>.tog{width:100%}
 }
+body:has(#title:not(.hide)) #cap{display:none!important}
 </style>
 </head>
 <body>
@@ -1919,6 +1920,20 @@ freeze(v){frozen=v},step(s,draw){for(let i=0;i<Math.round(s*60);i++)update(1/60)
 get quality(){return quality},get photo(){return photo},
 screenPos(x,y,z){const p=new THREE.Vector3(x,y,z).project(camera),r=canvas.getBoundingClientRect();return[r.left+(p.x+1)/2*r.width,r.top+(1-p.y)/2*r.height]},
 bounds(){return corners.map(c=>this.screenPos(c.x,c.y,c.z))}};
+</script>
+<style>#dpHook{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;padding:6vmin;box-sizing:border-box;text-align:center;word-break:keep-all;color:#fff;background:radial-gradient(ellipse at center,rgba(8,6,24,.45),rgba(8,6,24,.82));font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;transition:opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none}#dpHook.off{opacity:0}#dpHook b{font-size:min(11vw,13vh);font-weight:900;line-height:1.1;text-shadow:0 .08em 0 #000;animation:dpPop .45s cubic-bezier(.2,1.7,.4,1) both}#dpHook strong{font-size:min(6vw,7vh);font-weight:900;line-height:1.3;color:#1a1030;background:#ffe14d;border-radius:.4em;padding:.25em .6em;transform:rotate(-2deg);animation:dpShake 1.1s ease-in-out .45s infinite}#dpHook small{font-size:max(12px,min(3.4vw,3.4vh));opacity:.75}@keyframes dpPop{from{transform:scale(1.5)}to{transform:scale(1)}}@keyframes dpShake{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}</style>
+<div id="dpHook"><strong>회색 도시, 100% 칠할 수 있어?</strong><b>무지개 물감 폭탄</b><small>탭하면 바로 시작</small></div>
+<script>
+(()=>{
+const el=document.getElementById('dpHook');
+if(/[?&]nohook/.test(location.search)){el.remove();return;}
+let done=false;
+const close=()=>{if(done)return;done=true;el.classList.add('off');setTimeout(()=>{el.remove();removeEventListener('keydown',key,true);},260);};
+const key=e=>{e.stopImmediatePropagation();e.preventDefault();close();};
+addEventListener('keydown',key,true);
+['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(v=>el.addEventListener(v,e=>{e.stopPropagation();if(v==='click'||v==='touchend'){e.preventDefault();close();}},{passive:false}));
+setTimeout(close,2600);
+})();
 </script>
 </body>
 </html>
