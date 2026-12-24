@@ -146,6 +146,7 @@ body:has(#result:not(.hide)) #toast{top:calc(4px + var(--st));bottom:auto}
 #settings .box>.tog{width:100%}
 }
 body:has(#title:not(.hide)) #cap{display:none!important}
+#edge{opacity:.22!important;animation-duration:8s!important}
 </style>
 </head>
 <body>
@@ -278,7 +279,7 @@ cellGeo.setAttribute('aColor',aColor);
 cellGeo.setAttribute('aInfo',aInfo);
 const cellMat=new THREE.ShaderMaterial({
 vertexShader:'attribute vec3 aColor;attribute vec2 aInfo;attribute vec3 aCol;attribute float aMask;attribute float aPart;varying vec3 vC;varying vec3 vN;varying vec3 vP;varying vec2 vI;varying float vY;varying float vB;varying float vG;void main(){if(abs(aPart-aInfo.y)>.5){gl_Position=vec4(2.,2.,2.,1.);return;}vC=aColor;vI=aInfo;vN=normal;vP=position;vB=aCol.r*2.;vG=aMask;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.0);vY=w.y;gl_Position=projectionMatrix*viewMatrix*w;}',
-fragmentShader:'varying vec3 vC;varying vec3 vN;varying vec3 vP;varying vec2 vI;varying float vY;varying float vB;varying float vG;void main(){vec3 n=normalize(vN);float l=.6+.42*max(dot(n,normalize(vec3(.25,.85,.45))),0.);float bev=1.-max(abs(n.x),max(abs(n.y),abs(n.z)));vec3 c=vC*l*vB*(1.+bev*.7)*(vI.y<.5?1.45:1.);c*=mix(.76,1.,clamp(vY*.3+.45,0.,1.));if(vG>.5){float lit=smoothstep(.12,.4,max(vC.r,max(vC.g,vC.b))-min(vC.r,min(vC.g,vC.b)));vec3 dark=vec3(.12,.16,.34)+vec3(.24,.3,.44)*smoothstep(-.2,.35,vP.y+(vP.x+vP.z)*.5);vec3 warm=mix(vC,vec3(1.,.93,.66),.62)*1.04;c=mix(dark,warm,lit);}c+=vC*vI.x*.7+vec3(vI.x*vI.x*.08);gl_FragColor=vec4(c,1.);}'});
+fragmentShader:'varying vec3 vC;varying vec3 vN;varying vec3 vP;varying vec2 vI;varying float vY;varying float vB;varying float vG;void main(){vec3 n=normalize(vN);float l=.6+.42*max(dot(n,normalize(vec3(.25,.85,.45))),0.);float bev=1.-max(abs(n.x),max(abs(n.y),abs(n.z)));vec3 c=vC*l*vB*(1.+bev*.7)*(vI.y<.5?1.45:1.);c*=mix(.76,1.,clamp(vY*.3+.45,0.,1.));if(vG>.5){float lit=smoothstep(.12,.4,max(vC.r,max(vC.g,vC.b))-min(vC.r,min(vC.g,vC.b)));vec3 dark=vec3(.12,.16,.34)+vec3(.24,.3,.44)*smoothstep(-.2,.35,vP.y+(vP.x+vP.z)*.5);vec3 warm=mix(vC,vec3(1.,.93,.66),.62)*.9;c=mix(dark,warm,lit);}c+=vC*vI.x*.22;c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.76)*.9;gl_FragColor=vec4(c,1.);}'});
 const cityMesh=new THREE.InstancedMesh(cellGeo,cellMat,MAXC);
 cityMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 cityMesh.frustumCulled=false;
@@ -511,8 +512,10 @@ scene.add(mesh);
 return{mesh,n,head:0,cap:n,live:0,p:new Float32Array(n*3),v:new Float32Array(n*3),life:new Float32Array(n),max:new Float32Array(n),size:new Float32Array(n),g:new Float32Array(n)};
 }
 const drops=pool(new THREE.IcosahedronGeometry(1,1),new THREE.MeshBasicMaterial(),700);
-const sparks=pool(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}),1400);
+const sparks=pool(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({blending:THREE.AdditiveBlending,transparent:true,opacity:.5,depthWrite:false}),1400);
+let emitN=0;
 function emit(P,x,y,z,vx,vy,vz,life,size,g,r,gg,b){
+if(++emitN&1)return;
 const i=P.head;P.head=(P.head+1)%P.cap;
 const k=i*3;
 P.p[k]=x;P.p[k+1]=y;P.p[k+2]=z;P.v[k]=vx;P.v[k+1]=vy;P.v[k+2]=vz;
@@ -560,12 +563,12 @@ rings.push({m,t:0,dur:1,r:1,delay:0});
 let ringHead=0;
 function ring(x,y,z,r,color,dur,delay){
 const o=rings[ringHead];ringHead=(ringHead+1)%rings.length;
-o.t=0;o.dur=dur;o.r=r;o.delay=delay||0;o.m.position.set(x,y,z);o.m.material.color.copy(color).multiplyScalar(1.05);o.m.visible=false;o.live=true;
+o.t=0;o.dur=dur;o.r=r;o.delay=delay||0;o.m.position.set(x,y,z);o.m.material.color.copy(color).multiplyScalar(.5);o.m.visible=false;o.live=true;
 }
 
 const pillar=new THREE.Mesh(new THREE.CylinderGeometry(1,1,40,40,1,true),new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,uniforms:{uTime:skyMat.uniforms.uTime,uA:{value:0}},
 vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-fragmentShader:'uniform float uTime,uA;varying vec2 vU;void main(){float h=fract(vU.x*2.+vU.y*3.-uTime*1.4);vec3 c=clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);gl_FragColor=vec4(c*uA*(1.-vU.y)*.9,1.);}'}));
+fragmentShader:'uniform float uTime,uA;varying vec2 vU;void main(){float h=fract(vU.x*2.+vU.y*3.-uTime*1.4);vec3 c=clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);gl_FragColor=vec4(c*uA*(1.-vU.y)*.28,1.);}'}));
 pillar.position.y=19;pillar.visible=false;
 scene.add(pillar);
 
@@ -593,7 +596,7 @@ const quadCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quadScene=new THREE.Sc
 quad.frustumCulled=false;quadScene.add(quad);
 const VS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const sm=(fs,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:u,depthTest:false,depthWrite:false});
-const brightMat=sm('uniform sampler2D tS,tP;uniform float uDecay;varying vec2 vU;void main(){vec3 c=texture2D(tS,vU).rgb;float m=max(c.r,max(c.g,c.b));vec3 b=c*smoothstep(1.,1.6,m);gl_FragColor=vec4(clamp(max(b,texture2D(tP,vU).rgb*uDecay-.004),0.,3.),1.);}',{tS:{value:null},tP:{value:null},uDecay:{value:.82}});
+const brightMat=sm('uniform sampler2D tS,tP;uniform float uDecay;varying vec2 vU;void main(){vec3 c=texture2D(tS,vU).rgb;float m=max(c.r,max(c.g,c.b));vec3 b=c*smoothstep(1.2,2.,m);gl_FragColor=vec4(clamp(max(b,texture2D(tP,vU).rgb*uDecay-.004),0.,3.),1.);}',{tS:{value:null},tP:{value:null},uDecay:{value:.6}});
 const blurMat=sm('uniform sampler2D tS;uniform vec2 uD;varying vec2 vU;void main(){vec3 c=texture2D(tS,vU).rgb*.227;c+=(texture2D(tS,vU+uD*1.385).rgb+texture2D(tS,vU-uD*1.385).rgb)*.316;c+=(texture2D(tS,vU+uD*3.231).rgb+texture2D(tS,vU-uD*3.231).rgb)*.070;gl_FragColor=vec4(c,1.);}',{tS:{value:null},uD:{value:new THREE.Vector2()}});
 const compMat=sm('uniform sampler2D tS,tA,tB,tC;uniform float uBloom,uFlash;uniform vec3 uFC;varying vec2 vU;void main(){vec3 c=texture2D(tS,vU).rgb;vec3 b=texture2D(tA,vU).rgb*.45+texture2D(tB,vU).rgb*.45+texture2D(tC,vU).rgb*.35;c+=b*uBloom;vec2 d=vU-.5;c*=1.-dot(d,d)*.42;c=mix(c,uFC,uFlash*.8);c=mix(c,1.-exp(-(c-.8)*2.)*.2,step(vec3(.8),c));gl_FragColor=vec4(c,1.);}',{tS:{value:null},tA:{value:null},tB:{value:null},tC:{value:null},uBloom:{value:1},uFlash:{value:0},uFC:{value:new THREE.Color(1,1,1)}});
 const mkRT=(samples)=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:samples||0,depthBuffer:!!samples});
@@ -671,7 +674,7 @@ const az=view.azBase+view.orbit,d=fitDist*(1-view.zoom);
 camDir.set(Math.sin(az)*Math.cos(view.el),Math.sin(view.el),Math.cos(az)*Math.cos(view.el));
 camera.position.copy(target).addScaledVector(camDir,d);
 camera.lookAt(target);
-if(shake>0&&opt.shake&&!G.paused){camera.position.x+=Math.sin(time*91)*shake*.45;camera.position.y+=Math.sin(time*113+2)*shake*.45;camera.position.z+=Math.sin(time*77+4)*shake*.3}
+if(shake>0&&opt.shake&&!G.paused){camera.position.x+=Math.sin(time*91)*shake*.14;camera.position.y+=Math.sin(time*113+2)*shake*.14;camera.position.z+=Math.sin(time*77+4)*shake*.09}
 camera.updateMatrixWorld();
 }
 
@@ -1462,7 +1465,7 @@ dots.instanceMatrix.needsUpdate=true;
 function render(dt){
 placeCamera(G.time);
 drawAim();
-compMat.uniforms.uFlash.value=opt.flash?G.flash*.65:0;
+compMat.uniforms.uFlash.value=opt.flash?G.flash*.15:0;
 renderer.setRenderTarget(sceneRT);
 renderer.render(scene,camera);
 if(opt.bloom){
@@ -1484,7 +1487,7 @@ compMat.uniforms.tS.value=sceneRT.texture;
 compMat.uniforms.tA.value=lv[1].texture;
 compMat.uniforms.tB.value=lv[3].texture;
 compMat.uniforms.tC.value=lv[5].texture;
-compMat.uniforms.uBloom.value=opt.bloom?(opt.flash?.85:.5):0;
+compMat.uniforms.uBloom.value=opt.bloom?(opt.flash?.28:.18):0;
 pass(compMat,null);
 }
 
@@ -1750,6 +1753,7 @@ const fx=$('fx'),fxc=fx.getContext('2d'),NC=160,cx=new Float32Array(NC),cy=new F
 let confI=0,fxLive=false;
 function confetti(n,px,py){
 if(photo||G.shooting)return;
+n=Math.ceil(n*.35);
 if(fx.width!==innerWidth||fx.height!==innerHeight){fx.width=innerWidth;fx.height=innerHeight}
 for(let j=0;j<n;j++){
 const i=confI=(confI+1)%NC,a=Math.random()*TAU,s=120+Math.random()*380;
