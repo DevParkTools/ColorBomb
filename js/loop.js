@@ -188,7 +188,7 @@ compMat.uniforms.uBloom.value=opt.bloom?(opt.flash?.28:.18):0;
 pass(compMat,null);
 }
 
-let last=performance.now(),acc=0,frames=0,frozen=false;
+let last=performance.now(),frozen=false;
 function frame(now){
 requestAnimationFrame(frame);
 const raw=(now-last)/1000;last=now;
@@ -197,13 +197,5 @@ const rdt=Math.min(.05,Math.max(0,raw));
 updateFx(rdt);
 const dt=MP.hold?0:update(rdt);
 render(dt);
-if(raw<.25&&!photo){
-acc+=raw;frames++;
-if(frames>=60){
-const avg=acc/frames;acc=0;frames=0;
-if(avg>.0205){slow++;fast=0}else if(avg<.0175){fast++;slow=0}else{slow=0;fast=0}
-if(slow>=2&&quality<3){quality++;slow=0;resize()}
-else if(fast>=8&&quality>0){quality--;fast=0;resize()}
-}
-}
+if(!photo)GFX.tick(raw);
 }

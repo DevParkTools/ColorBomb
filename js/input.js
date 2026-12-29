@@ -1,12 +1,6 @@
 'use strict';
-function syncOpt(){
-document.querySelectorAll('.tog button').forEach(b=>{const on=opt[b.dataset.k];b.classList.toggle('on',on);b.textContent=on?'ON':'OFF'});
-if(master)master.gain.value=opt.sound?.8:0;
-}
-document.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{opt[b.dataset.k]=!opt[b.dataset.k];store.set('cb_opt',opt);syncOpt()});
-const openSet=()=>{if(MP.on)return;G.paused=true;$('settings').classList.remove('hide')};
-const closeSet=()=>{G.paused=false;$('settings').classList.add('hide')};
-$('bSet').onclick=openSet;$('bSet2').onclick=openSet;$('bClose').onclick=closeSet;
+const openSet=()=>{if(!MP.on)DPSettings.open()};
+$('bSet').onclick=openSet;$('bSet2').onclick=openSet;
 $('bStart').onclick=()=>{buildSlots();setScreen('slots')};
 $('bBack').onclick=()=>setScreen('title');
 const home=()=>{flushXp();G.auto=false;G.mode='adventure';if(data){G.stage=Math.min(100,data.stage);checkAwards();openMenu('lobby')}else{G.stage=1;resetStage();setScreen('title')}};
@@ -32,7 +26,6 @@ const text=(q?'3발로 '+quickPc+'% 양념함 🌶️ ':'두부 도시 양념 �
 if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(e){}}
 else{download(cardBlob,'colorbomb_score.png');if(q&&navigator.clipboard){try{await navigator.clipboard.writeText(text);toast('🔗 도전 링크 복사됨')}catch(e){}}}
 };
-$('bShots').onclick=shoot;
 
 function aimAt(cx,cy){
 const r=canvas.getBoundingClientRect();
@@ -75,13 +68,14 @@ let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
 const d=Math.hypot(x,y);
 if(d>m){x*=m/d;y*=m/d}
 jx=x/m;jy=y/m;
-knob.style.transform='translate('+x+'px,'+y+'px)';
+const k=stick.offsetWidth/r.width;knob.style.transform='translate('+x*k+'px,'+y*k+'px)';
 }
 function stickEnd(e){if(e.pointerId!==stickId)return;stickId=-1;jx=jy=0;knob.style.transform=''}
 stick.addEventListener('pointerdown',e=>{audioInit();stickId=e.pointerId;try{stick.setPointerCapture(stickId)}catch(err){}stickMove(e)});
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)stickMove(e)});
 stick.addEventListener('pointerup',stickEnd);
 stick.addEventListener('pointercancel',stickEnd);
+stick.addEventListener('lostpointercapture',stickEnd);
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();throwBomb()});
 
 const keys=new Set();
@@ -91,8 +85,8 @@ const k=e.code;
 if(k.startsWith('Arrow')||k==='Space')e.preventDefault();
 if(e.repeat){keys.add(k);return}
 keys.add(k);
-if(k==='Escape'&&G.screen==='menu'&&$('settings').classList.contains('hide')){openMenu('lobby');return}
-if(k==='Escape'){if(!$('settings').classList.contains('hide'))closeSet();else if(photo){photo=2;cyclePhoto()}else openSet();return}
+if(k==='Escape'&&G.screen==='menu'){openMenu('lobby');return}
+if(k==='Escape'){if(photo){photo=2;cyclePhoto()}else openSet();return}
 if(G.paused||G.shooting)return;
 if(k==='KeyP'&&G.screen==='play')cyclePhoto();
 if(G.screen==='play'&&/^Digit[1-5]$/.test(k))selectBomb(+k.slice(5)-1);
@@ -109,7 +103,7 @@ if((k==='Enter'||k==='Space')){if($('bNext').classList.contains('hide'))retry();
 }
 });
 addEventListener('keyup',e=>keys.delete(e.code));
-addEventListener('blur',()=>{keys.clear();jx=jy=0;stickId=-1;dragId=-1;G.aiming=false});
+addEventListener('blur',()=>{keys.clear();jx=jy=0;stickId=-1;dragId=-1;knob.style.transform='';G.aiming=false});
 document.addEventListener('click',()=>{if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur()});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 
@@ -120,7 +114,7 @@ if(keys.has('ArrowRight')||keys.has('KeyD'))x+=1;
 if(keys.has('ArrowUp')||keys.has('KeyW'))y-=1;
 if(keys.has('ArrowDown')||keys.has('KeyS'))y+=1;
 if(!x&&!y)return;
-const az=view.azBase+view.orbit,c=Math.cos(az),s=Math.sin(az),sp=11*dt;
+const az=view.azBase+view.orbit,c=Math.cos(az),s=Math.sin(az),sp=11*CTRL.sens*dt;
 aim.x=clamp(aim.x+(x*c+y*s)*sp,-HALF+.3,HALF-.3);
 aim.z=clamp(aim.z+(-x*s+y*c)*sp,-HALF+.3,HALF-.3);
 surfaceY(aim);

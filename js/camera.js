@@ -3,7 +3,7 @@ let W=1,H=1,photo=0,touch=matchMedia('(pointer:coarse)').matches;
 const view={dist:30,az:0,el:.9,azBase:0,zoom:0,zoomV:0,orbit:0,fx:null};
 function resize(){
 const iw=innerWidth,ih=innerHeight;
-let cw=iw,ch=ih,l=0,t=0,pr=Math.min(devicePixelRatio||1,2)*[1,.8,.62,.5][quality];
+let cw=iw,ch=ih,l=0,t=0,pr=GFX.ratio(iw,ih);
 if(photo){
 const aw=1080,ah=photo===1?1080:1920,k=Math.min(iw/aw,ih/ah);
 cw=aw*k;ch=ah*k;l=(iw-cw)/2;t=(ih-ch)/2;W=aw;H=ah;
@@ -15,7 +15,7 @@ sizeTargets();
 layout();
 }
 function sizeTargets(){
-const s=quality<2?4:0;
+const s=[4,4,2,0][quality];
 if(sceneRT.samples!==s){sceneRT.dispose();sceneRT=mkRT(s);sceneRT.depthBuffer=true}
 sceneRT.setSize(W,H);
 const bw=Math.max(2,W>>2),bh=Math.max(2,H>>2);

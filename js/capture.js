@@ -44,7 +44,6 @@ function fadeExit(){$('pexit').classList.remove('faded');clearTimeout(fadeId);fa
 async function shoot(){
 if(G.shooting)return;
 G.shooting=true;
-$('settings').classList.add('hide');
 const prevMode=G.mode;G.mode='adventure';
 const prevPhoto=photo,prevStage=G.stage,prevScreen=G.screen,prevAuto=G.auto,prevSound=opt.sound;
 opt.sound=false;G.auto=true;photo=1;G.paused=false;

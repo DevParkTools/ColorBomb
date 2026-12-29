@@ -48,14 +48,17 @@ tone(700+Math.random()*700,.3,'sine',.05,0,200);noise(.18,5000,600,.08);
 }
 }
 const fx=$('fx'),fxc=fx.getContext('2d'),NC=160,cx=new Float32Array(NC),cy=new Float32Array(NC),cvx=new Float32Array(NC),cvy=new Float32Array(NC),cl=new Float32Array(NC),ck=new Uint8Array(NC);
-let confI=0,fxLive=false;
+let confI=0,fxLive=false,fxs=1;
 function confetti(n,px,py){
 if(photo||G.shooting)return;
 n=Math.ceil(n*.35);
-if(fx.width!==innerWidth||fx.height!==innerHeight){fx.width=innerWidth;fx.height=innerHeight}
+fxs=Math.min(devicePixelRatio||1,2);
+const fw=Math.round(innerWidth*fxs),fh=Math.round(innerHeight*fxs);
+if(fx.width!==fw||fx.height!==fh){fx.width=fw;fx.height=fh}
+fxc.setTransform(fxs,0,0,fxs,0,0);
 for(let j=0;j<n;j++){
 const i=confI=(confI+1)%NC,a=Math.random()*TAU,s=120+Math.random()*380;
-cx[i]=fx.width*px;cy[i]=fx.height*py;cvx[i]=Math.cos(a)*s;cvy[i]=Math.sin(a)*s-260;cl[i]=1.2+Math.random();ck[i]=Math.floor(Math.random()*6);
+cx[i]=innerWidth*px;cy[i]=innerHeight*py;cvx[i]=Math.cos(a)*s;cvy[i]=Math.sin(a)*s-260;cl[i]=1.2+Math.random();ck[i]=Math.floor(Math.random()*6);
 }
 fxLive=true;
 }

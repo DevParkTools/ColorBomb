@@ -9,5 +9,5 @@ const compMat=sm('uniform sampler2D tS,tA,tB,tC;uniform float uBloom,uFlash;unif
 const mkRT=(samples)=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:samples||0,depthBuffer:!!samples});
 let sceneRT=mkRT(4);
 const trail=[mkRT(),mkRT()],lv=[mkRT(),mkRT(),mkRT(),mkRT(),mkRT(),mkRT()];
-let trailI=0,quality=0,slow=0,fast=0;
+let trailI=0,quality=0;
 function pass(mat,target){quad.material=mat;renderer.setRenderTarget(target);renderer.render(quadScene,quadCam)}
