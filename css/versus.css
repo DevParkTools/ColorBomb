@@ -1,0 +1,8 @@
+body{--vq-bg:#fff6e2;--vq-ink:#2e1710;--vq-line:#2e1710}
+#bQuit{display:none;position:fixed;z-index:60;left:calc(10px + env(safe-area-inset-left));top:calc(50px + env(safe-area-inset-top));min-height:40px;padding:8px 14px;border:2px solid var(--vq-line);border-radius:10px;background:var(--vq-bg);color:var(--vq-ink);font:800 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.versus #bQuit{display:block}
+.versus #bHome,.versus #stage,.versus #bAuto,.versus #bPhoto,.versus #bSet,.versus #bombs{display:none!important}
+.versus #hud{top:calc(52px + env(safe-area-inset-top))}
+.versus #barwrap{margin-top:0}
+.versus #combo{top:calc(96px + env(safe-area-inset-top))}
+@media (orientation:portrait){.versus #barwrap{align-self:flex-end;width:calc(100% - 100px);margin-top:4px}}
