@@ -25,7 +25,7 @@ else{findSpot(spot,3,12);launch(spot,3.2,G.ci,v1.set((Math.random()-.5)*14,14,8)
 if(G.cool>0)G.cool-=rdt;
 for(let i=0;i<bombs.length;i++){
 const b=bombs[i];
-if(!b.on)continue;
+if(!b.on){if(dt>0)sauce.fade(i);continue}
 if(b.delay>0){b.delay-=dt;if(b.delay<=0)b.g.visible=true;continue}
 b.t+=dt/b.dur;
 const t=Math.min(1,b.t),g=b.g;
@@ -35,6 +35,7 @@ g.position.y+=Math.sin(t*Math.PI)*b.arc;
 v2.subVectors(g.position,v1);
 const len=v2.length(),size=b.kind<0?.55:b.kind===2?1.8:1;
 if(len>.001){g.quaternion.setFromUnitVectors(UP,v2.multiplyScalar(1/len));const st=1+Math.min(.55,len*.55);g.scale.set(size/Math.sqrt(st),size*st,size/Math.sqrt(st))}
+if(g.visible&&dt>0){const c=trailColor(PALETTE[b.ci]);sauce.color(i,Math.min(1,c.r),Math.min(1,c.g),Math.min(1,c.b));sauce.size(i,.34*size);if(b.t<.06)sauce.clear(i);sauce.push(i,g.position.x,g.position.y,g.position.z)}
 if(g.visible&&dt>0&&quality<3&&(b.kind>=0||i%2===0))for(let k=0;k<(b.kind<0?1:2);k++){const color=trailColor(PALETTE[b.ci]);emit(sparks,g.position.x+(Math.random()-.5)*.3,g.position.y+(Math.random()-.5)*.3,g.position.z+(Math.random()-.5)*.3,0,0,0,.32,.13,0,color.r*.8,color.g*.8,color.b*.8)}
 if(b.t>=1){
 b.on=false;g.visible=false;
@@ -52,6 +53,7 @@ launch(spot,2.2,(G.feverQ+G.ci)%6,v1.set(spot.x*.4,15,spot.z*.4-2),.5,.5,false);
 }
 }
 }
+sauce.flush(camera);
 let waved=0;
 for(let i=0;i<C.n;i++){
 if(C.due[i]>=0&&G.clock>=C.due[i]){
@@ -163,8 +165,10 @@ function render(dt){
 placeCamera(G.time);
 drawAim();
 compMat.uniforms.uFlash.value=opt.flash?G.flash*.15:0;
+gfx.blur=Math.min(.5,G.flash*.45+(G.fever>0?.15:0));gfx.before(sceneRT);
 renderer.setRenderTarget(sceneRT);
 renderer.render(scene,camera);
+gfx.after(sceneRT);
 if(opt.bloom){
 brightMat.uniforms.tS.value=sceneRT.texture;
 brightMat.uniforms.tP.value=trail[trailI].texture;

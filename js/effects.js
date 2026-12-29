@@ -93,6 +93,7 @@ return{g,body,fuse,on:false,kind:0,delay:0,vis:true,main:false,t:0,dur:1,from:ne
 }
 const bombs=[];
 for(let i=0;i<48;i++)bombs.push(bombMesh());
+const sauce=GX.ribbons({scene,count:48,length:18,width:.34,alpha:.75,step:.12});
 const hand=bombMesh();
 const reticle=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
 const reticle2=reticle.clone();

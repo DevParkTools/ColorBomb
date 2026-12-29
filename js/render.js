@@ -10,4 +10,5 @@ const mkRT=(samples)=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,
 let sceneRT=mkRT(4);
 const trail=[mkRT(),mkRT()],lv=[mkRT(),mkRT(),mkRT(),mkRT(),mkRT(),mkRT()];
 let trailI=0,quality=0;
+const gfx=GX.attach({renderer,camera,comp:compMat,src:'tS',uv:'vU',ao:.78,aoRadius:.9,aoFar:90,aoColor:0x40281c});
 function pass(mat,target){quad.material=mat;renderer.setRenderTarget(target);renderer.render(quadScene,quadCam)}
