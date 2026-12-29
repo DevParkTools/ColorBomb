@@ -176,3 +176,4 @@ button{color:var(--k);background:var(--t);border:3px solid var(--k);border-radiu
 #wheel{border-color:var(--k);box-shadow:none;color:#fff}
 .pin{text-shadow:none}
 @media (orientation:landscape) and (max-height:600px){#title .box{max-width:none;align-items:flex-start;width:100%}.logo{font-size:clamp(30px,15vh,60px)}#bQuick{font-size:18px;padding:10px 20px}#bStart{padding:8px 14px}#title .row{position:absolute;right:calc(16px + var(--sr));bottom:calc(16px + var(--sb))}}
+html:not(.can-rotate) [data-rotate]{display:none}

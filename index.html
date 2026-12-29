@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a24">
 <title>두부 도시 양념 폭격</title>
+<script src="js/rotate.js"></script>
 <meta name="description" content="간이 하나도 안 된 두부 도시에 고추장과 간장을 던져 맛을 내는 3D 게임">
 <meta property="og:title" content="두부 도시 양념 폭격">
 <meta property="og:description" content="도시 전체가 생두부입니다. 양념을 던져 간을 맞추세요.">
@@ -40,7 +41,7 @@
 <button class="big pulse" id="bQuick">양념 3발로 간 맞추기</button>
 <button class="btn" id="bStart">폭격 시작</button>
 <button class="btn" id="bVersus">🥢 1:1 간 맞추기 대결</button>
-<div class="row"><button class="btn" id="bSet2">⚙️</button><button class="btn" id="bDemo">✨ 자동</button></div>
+<div class="row"><button class="btn" id="bSet2">⚙️</button><button class="btn" id="bDemo">✨ 자동</button><button class="btn" data-rotate>🔄 화면 회전</button></div>
 </div></div>
 <div id="slots" class="screen hide"><div class="box"><div style="font-size:28px">💾</div><div class="row" id="slotList"></div><button class="btn" id="bBack">⬅️</button></div></div>
 <div id="result" class="screen hide"><div class="box panel" style="max-width:480px">
@@ -59,6 +60,7 @@
 <div class="tog">✨ 블룸<button data-k="bloom"></button></div>
 <div class="tog">📳 흔들림<button data-k="shake"></button></div>
 <div class="tog">⚡ 번쩍임<button data-k="flash"></button></div>
+<button class="btn" data-rotate>🔄 화면 회전</button>
 <button class="btn" id="bShots">🖼️ 게시물 8장 저장</button>
 <button class="btn" id="bClose">✔️</button>
 </div></div>
@@ -84,6 +86,7 @@
 <script defer src="js/menu.js"></script>
 <script defer src="js/rewards.js"></script>
 <script defer src="js/input.js"></script>
+<script defer src="js/rotate-button.js"></script>
 <script defer src="js/versus-common.js"></script>
 <script defer src="js/versus.js"></script>
 <script defer src="js/main.js"></script>
