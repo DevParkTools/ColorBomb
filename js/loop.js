@@ -165,7 +165,7 @@ function render(dt){
 placeCamera(G.time);
 drawAim();
 compMat.uniforms.uFlash.value=opt.flash?G.flash*.15:0;
-gfx.blur=Math.min(.5,G.flash*.45+(G.fever>0?.15:0));gfx.before(sceneRT);
+gfx.before(sceneRT);
 renderer.setRenderTarget(sceneRT);
 renderer.render(scene,camera);
 gfx.after(sceneRT);

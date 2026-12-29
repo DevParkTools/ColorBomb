@@ -13,7 +13,7 @@ rows:[
 optFlag('screen','화면 흔들림',opt,'shake',saveOpt),
 optFlag('screen','번쩍임',opt,'flash',saveOpt),
 optFlag('screen','빛 번짐',opt,'bloom',saveOpt),
-optFlag('screen','특수 효과',GX,'on',GX.save,'그림자, 구름, 속도감 효과입니다. 화면이 끊기면 꺼 주세요'),
+optFlag('screen','특수 효과',GX,'on',GX.save,'그림자, 구름, 빛 효과입니다. 화면이 끊기면 꺼 주세요'),
 ...CTRL.rows({sens:'조준 속도'}),
 optFlag('control','진동',opt,'vib',saveOpt),
 {tab:'control',type:'note',label:'조작 방법',hint:'화면을 누른 채 조준하고 손을 떼면 던집니다. 조이스틱과 던지기 버튼으로도 됩니다. PC는 마우스 클릭 또는 방향키와 Space입니다.'},

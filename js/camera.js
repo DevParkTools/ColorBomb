@@ -64,10 +64,10 @@ camera.updateProjectionMatrix();
 }
 let shake=0,fovPunch=0;
 function placeCamera(time){
-const az=view.azBase+view.orbit,d=fitDist*(1-view.zoom);
+const az=view.azBase+view.orbit,d=fitDist*(1-view.zoom*.4);
 camDir.set(Math.sin(az)*Math.cos(view.el),Math.sin(view.el),Math.cos(az)*Math.cos(view.el));
 camera.position.copy(target).addScaledVector(camDir,d);
 camera.lookAt(target);
-if(shake>0&&opt.shake&&!G.paused){camera.position.x+=Math.sin(time*91)*shake*.14;camera.position.y+=Math.sin(time*113+2)*shake*.14;camera.position.z+=Math.sin(time*77+4)*shake*.09}
+if(shake>0&&opt.shake&&!G.paused){camera.position.x+=Math.sin(time*91)*shake*.06;camera.position.y+=Math.sin(time*113+2)*shake*.06;camera.position.z+=Math.sin(time*77+4)*shake*.04}
 camera.updateMatrixWorld();
 }
